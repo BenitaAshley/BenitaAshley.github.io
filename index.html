@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benita Ashley — Data & Analytics Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --ink:    #1a2b3c;
+      --steel:  #2e4a63;
+      --slate:  #4a6580;
+      --mist:   #8fa9bf;
+      --paper:  #f5f0eb;
+      --cream:  #faf7f4;
+      --gold:   #b8965a;
+      --gold-lt:#d4b07a;
+      --white:  #ffffff;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAVIGATION ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(245,240,235,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,150,90,0.2);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--navy);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 5rem 6rem 6rem;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+    .hero-tagline {
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: var(--mist);
+      font-weight: 300;
+      max-width: 380px;
+      line-height: 1.8;
+      opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex; gap: 1rem;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 0.8rem 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: 2px;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      border: 1px solid var(--gold);
+    }
+    .btn-primary:hover { background: var(--gold-lt); border-color: var(--gold-lt); }
+    .btn-outline {
+      background: transparent;
+      color: var(--mist);
+      border: 1px solid rgba(143,169,191,0.4);
+    }
+    .btn-outline:hover { border-color: var(--mist); color: var(--white); }
+
+    .hero-right {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(184,150,90,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184,150,90,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-circle {
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--steel) 0%, var(--ink) 100%);
+      border: 1px solid rgba(184,150,90,0.3);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 2;
+      opacity: 0; animation: scaleIn 1s 0.5s forwards;
+    }
+    .hero-circle::before {
+      content: '';
+      position: absolute; inset: -16px;
+      border-radius: 50%;
+      border: 1px solid rgba(184,150,90,0.15);
+    }
+    .hero-initials {
+      font-family: var(--font-display);
+      font-size: 7rem;
+      font-weight: 300;
+      color: rgba(184,150,90,0.5);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .hero-stats {
+      position: absolute; bottom: 3rem; right: 3rem; z-index: 3;
+      display: flex; gap: 2rem;
+      opacity: 0; animation: fadeUp 0.8s 1s forwards;
+    }
+    .stat-item { text-align: right; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--gold);
+      font-weight: 600;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mist);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── SECTIONS SHARED ─────────────────────────────── */
+    section { padding: 7rem 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 3rem;
+    }
+    .divider {
+      width: 48px; height: 1px;
+      background: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--slate);
+      margin-bottom: 1.2rem;
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+    .about-interests {
+      margin-top: 2.5rem;
+    }
+    .about-interests h4 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .tag {
+      padding: 0.4rem 1rem;
+      background: var(--paper);
+      border: 1px solid rgba(184,150,90,0.3);
+      border-radius: 2px;
+      font-size: 0.78rem;
+      color: var(--steel);
+      letter-spacing: 0.05em;
+    }
+    .about-right { padding-top: 4rem; }
+    .highlight-card {
+      background: var(--navy);
+      padding: 2.5rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--gold);
+    }
+    .highlight-card p {
+      color: var(--mist);
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+    .highlight-card strong { color: var(--gold-lt); font-weight: 500; }
+    .contact-strip {
+      display: flex; flex-direction: column; gap: 0.7rem;
+      margin-top: 2rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.85rem; color: var(--slate);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-item:hover { color: var(--gold); }
+    .contact-item span.icon {
+      width: 18px; text-align: center; color: var(--gold);
+    }
+
+    /* ─── SKILLS ──────────────────────────────────────── */
+    #skills { background: var(--paper); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 4px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.25s, transform 0.25s;
+      cursor: default;
+    }
+    .skill-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .skill-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .skill-pill {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      background: var(--paper);
+      color: var(--slate);
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── EXPERIENCE ──────────────────────────────────── */
+    #experience { background: var(--white); }
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 11px; top: 6px; bottom: 6px;
+      width: 1px; background: rgba(184,150,90,0.3);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+    .timeline-dot {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--gold);
+      margin-top: 2px;
+      flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .job-card {
+      background: var(--paper);
+      padding: 2.2rem 2.5rem;
+      border-radius: 4px;
+    }
+    .job-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .job-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .job-date {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0.3rem 0.8rem;
+      border: 1px solid rgba(184,150,90,0.4);
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .job-company {
+      font-size: 0.85rem;
+      color: var(--steel);
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+    .job-bullets { list-style: none; }
+    .job-bullets li {
+      font-size: 0.88rem;
+      color: var(--slate);
+      padding: 0.35rem 0;
+      padding-left: 1rem;
+      position: relative;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+    .job-bullets li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+    .impact-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold-lt);
+      font-size: 0.73rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── EDUCATION ───────────────────────────────────── */
+    #education { background: var(--navy); }
+    #education .section-title { color: var(--white); }
+    #education .section-label { color: var(--gold); }
+    .edu-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .edu-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,150,90,0.25);
+      padding: 2.5rem;
+      border-radius: 4px;
+      transition: border-color 0.25s;
+    }
+    .edu-card:hover { border-color: var(--gold); }
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--white);
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .edu-institution {
+      font-size: 0.82rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .edu-location {
+      font-size: 0.8rem;
+      color: var(--mist);
+    }
+
+    /* ─── CONTACT ─────────────────────────────────────── */
+    #contact { background: var(--paper); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .contact-text h2 { margin-bottom: 1.2rem; }
+    .contact-text p {
+      color: var(--slate); font-weight: 300; font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link-item {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+      padding: 1.2rem 1.5rem;
+      background: var(--white);
+      border: 1px solid rgba(184,150,90,0.2);
+      border-radius: 4px;
+      transition: all 0.25s;
+    }
+    .contact-link-item:hover { border-color: var(--gold); transform: translateX(4px); }
+    .contact-link-icon {
+      width: 36px; height: 36px;
+      background: var(--paper);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-link-info { flex: 1; }
+    .contact-link-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--mist);
+    }
+    .contact-link-value {
+      font-size: 0.88rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 2rem 3rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--mist);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 7rem 2rem 3rem; }
+      .hero-right { display: none; }
+      .about-grid, .edu-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .container { padding: 0 1.5rem; }
+      .hero-stats { bottom: 2rem; right: 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">Benita Ashley</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Data & Analytics Leader</p>
+      <h1 class="hero-name">Benita<br><em>Ashley</em></h1>
+      <p class="hero-tagline">
+        Strategic BI & Reporting leader turning complex data into decisions that shape strategy and drive performance.
+      </p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-grid"></div>
+      <div class="hero-circle">
+        <span class="hero-initials">BA</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">40%</div>
+          <div class="stat-label">Reporting efficiency gain</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">16h+</div>
+          <div class="stat-label">Manual effort eliminated / month</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-label">About Me</p>
+          <h2 class="section-title">Turning data<br>into <em style="font-family:var(--font-display);font-style:italic;">clarity</em></h2>
+          <div class="divider"></div>
+          <p>
+            I'm a strategic Business Intelligence and Reporting professional with a passion for building data platforms and analytics systems that make a real difference to organisations. With a background spanning renewable energy, offshore engineering, SaaS, and enterprise IT, I bring both technical depth and commercial acumen.
+          </p>
+          <p>
+            My work sits at the intersection of data engineering and business storytelling — whether that's architecting a SQL-based reporting platform for an offshore wind portfolio, deploying predictive Power BI dashboards, or automating workflows that give back hours to busy teams.
+          </p>
+          <p>
+            I hold a Master's in Big Data Science with Machine Learning Systems from Queen Mary University of London, which complements my practical experience with a strong foundation in statistical modelling, Python, and cloud-first data architecture.
+          </p>
+          <div class="about-interests">
+            <h4>Interests & Expertise</h4>
+            <div class="tag-list">
+              <span class="tag">Power BI</span>
+              <span class="tag">Data Engineering</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Cloud Analytics</span>
+              <span class="tag">Renewable Energy Data</span>
+              <span class="tag">Predictive Insights</span>
+              <span class="tag">Data Governance</span>
+              <span class="tag">Agile Delivery</span>
+              <span class="tag">Digital Transformation</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-right reveal">
+          <div class="highlight-card">
+            <p>
+              <strong>Trusted by senior leadership</strong> to translate complex requirements into actionable, high-value analytics — from investment decisions at Macquarie Group to engineering performance at Subsea 7.
+            </p>
+          </div>
+          <div class="contact-strip">
+            <a href="mailto:benita.ashley.uk@gmail.com" class="contact-item">
+              <span class="icon">✉</span>
+              benita.ashley.uk@gmail.com
+            </a>
+            <a href="tel:+447436590735" class="contact-item">
+              <span class="icon">📞</span>
+              +44 7436 590 735
+            </a>
+            <a href="https://www.linkedin.com/in/benita-ashley" target="_blank" class="contact-item">
+              <span class="icon">in</span>
+              linkedin.com/in/benita-ashley
+            </a>
+            <span class="contact-item">
+              <span class="icon">📍</span>
+              United Kingdom
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Technical Expertise</p>
+        <h2 class="section-title">Skills &amp; Tools</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h4>Business Intelligence</h4>
+          <div class="skill-pills">
+            <span class="skill-pill">Power BI</span>
+            <span class="skill-pill">Advanced DAX</span>
+            <span class="skill-pill">Tableau</span>
+            <span class="skill-pill">Looker</span>
+            <span class="skill-pill">Qlik</span>
+            <span class="skill-pill">Google Data Studio</span>
+            <span class="skill-pill">KPI Dashboards</span>
+            <span class="skill-pill">Self-serve Analytics</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h4>Data Engineering</h4>
+          <div class="skill-pills">
+            <span class="skill-pill">SQL (Advanced)</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">pandas</span>
+            <span class="skill-pill">Azure Data Factory</span>
+            <span class="skill-pill">Alteryx</span>
+            <span class="skill-pill">Power Query</span>
+            <span class="skill-pill">ETL/ELT</span>
+            <span class="skill-pill">PySpark</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h4>Cloud Platforms</h4>
+          <div class="skill-pills">
+            <span class="skill-pill">Azure Synapse</span>
+            <span class="skill-pill">Azure Blob Storage</span>
+            <span class="skill-pill">Azure Monitor</span>
+            <span class="skill-pill">Google BigQuery</span>
+            <span class="skill-pill">Hive</span>
+            <span class="skill-pill">Azure Logic Apps</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h4>AI &amp; Predictive Analytics</h4>
+          <div class="skill-pills">
+            <span class="skill-pill">scikit-learn</span>
+            <span class="skill-pill">NumPy</span>
+            <span class="skill-pill">R (Statistical)</span>
+            <span class="skill-pill">Anomaly Detection</span>
+            <span class="skill-pill">Scenario Modelling</span>
+            <span class="skill-pill">ML Integration</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h4>Automation &amp; Dev Tools</h4>
+          <div class="skill-pills">
+            <span class="skill-pill">Python Scripting</span>
+            <span class="skill-pill">VBA / VBScript</span>
+            <span class="skill-pill">UiPath (RPA)</span>
+            <span class="skill-pill">SharePoint</span>
+            <span class="skill-pill">Jira</span>
+            <span class="skill-pill">Confluence</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h4>Governance &amp; Delivery</h4>
+          <div class="skill-pills">
+            <span class="skill-pill">Data Governance</span>
+            <span class="skill-pill">Agile / Scrum</span>
+            <span class="skill-pill">SDLC</span>
+            <span class="skill-pill">Data Quality</span>
+            <span class="skill-pill">Compliance Reporting</span>
+            <span class="skill-pill">Stakeholder Leadership</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Career History</p>
+        <h2 class="section-title">Experience</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="job-card">
+            <div class="job-header">
+              <div class="job-title">Business Performance Associate</div>
+              <div class="job-date">Oct 2023 – Present</div>
+            </div>
+            <div class="job-company">Corio Generation (a Macquarie Group Company) · United Kingdom</div>
+            <ul class="job-bullets">
+              <li>Defined and executed the BI and reporting roadmap for offshore wind performance management, consolidating fragmented processes into a centralised SQL-based data platform — boosting reporting efficiency by <span class="impact-badge">40%</span>.</li>
+              <li>Led cross-functional engineering and finance teams to deploy scalable Power BI dashboards integrated with Python pipelines, enabling real-time KPI tracking and reducing root cause analysis time by <span class="impact-badge">30%</span>.</li>
+              <li>Delivered predictive insights by integrating asset model outputs into corporate planning frameworks, increasing forecast accuracy and enabling scenario planning pre-FID.</li>
+              <li>Automated portfolio budget reporting workflows, eliminating <span class="impact-badge">16+ hours/month</span> of manual effort and enabling self-serve reporting for 50+ stakeholders.</li>
+              <li>Championed digital innovation and AI-ready data foundations across engineering, operations, and investment teams.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="job-card">
+            <div class="job-header">
+              <div class="job-title">Governance &amp; Assurance Performance Analyst</div>
+              <div class="job-date">Jan 2023 – Oct 2023</div>
+            </div>
+            <div class="job-company">Subsea 7 · United Kingdom</div>
+            <ul class="job-bullets">
+              <li>Owned the BI feature backlog for real-time performance tracking of 30+ offshore engineering projects, building Power BI and SQL dashboards monitoring vessel utilisation and engineering KPIs.</li>
+              <li>Designed and deployed ETL workflows to consolidate SCADA-style operational data, standardising reporting across global assets and enabling proactive fault analysis.</li>
+              <li>Built predictive analytics dashboards in Python and SQL, improving visibility of anomalies, degradation trends, and availability metrics.</li>
+              <li>Enhanced contract compliance reporting by integrating warranty, O&M, and metering data aligned with commercial and technical performance targets.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="job-card">
+            <div class="job-header">
+              <div class="job-title">Deliverability Intern</div>
+              <div class="job-date">Feb 2022 – Jan 2023</div>
+            </div>
+            <div class="job-company">SAP Emarsys · United Kingdom</div>
+            <ul class="job-bullets">
+              <li>Built SQL and Excel dashboards for campaign deliverability metrics improving visibility of system health and throughput across multiple platforms.</li>
+              <li>Automated recurring reporting pipelines, reducing manual effort and accelerating delivery of scheduled and ad hoc performance dashboards.</li>
+              <li>Conducted root cause analysis of delivery failures, implementing improvements that reduced exceptions and increased campaign success rates.</li>
+              <li>Standardised deliverability KPIs across global platforms for consistent measurement of campaign throughput and success rates.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="job-card">
+            <div class="job-header">
+              <div class="job-title">Senior Business Analyst — Quality Engineering</div>
+              <div class="job-date">Nov 2018 – Dec 2021</div>
+            </div>
+            <div class="job-company">Larsen &amp; Toubro Infotech (LTI) · India</div>
+            <ul class="job-bullets">
+              <li>Developed and productised BI dashboards using SQL, Python Dash, Google Data Studio, and Azure Data Factory for real-time visibility into system availability and efficiency.</li>
+              <li>Automated SLA/KPI reporting and QA processes using VBA, VBScript, and Azure Logic Apps, reducing manual reporting effort by <span class="impact-badge">30%+</span>.</li>
+              <li>Designed proactive alerting and exception tracking via Azure Alerts and Log Analytics, enabling early identification of degradation risks and reducing unplanned outages.</li>
+              <li>Partnered with QA and engineering teams in agile sprints to embed performance insights into continuous improvement cycles.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Academic Background</p>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="edu-grid reveal">
+        <div class="edu-card">
+          <div class="edu-degree">Master's in Big Data Science<br>with Machine Learning Systems</div>
+          <div class="edu-institution">Queen Mary University of London</div>
+          <div class="edu-location">United Kingdom</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor of Engineering<br>Electronics &amp; Telecommunications</div>
+          <div class="edu-institution">Mumbai University</div>
+          <div class="edu-location">India</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-text reveal">
+          <p class="section-label">Get In Touch</p>
+          <h2 class="section-title">Let's work<br><em style="font-family:var(--font-display);font-style:italic;">together</em></h2>
+          <p>Open to Data Analytics, BI, and Reporting leadership roles. I'd love to discuss how I can bring impactful data strategy to your organisation.</p>
+          <a href="mailto:benita.ashley.uk@gmail.com" class="btn btn-primary" style="text-decoration:none;">Send Me an Email</a>
+        </div>
+        <div class="contact-links reveal">
+          <a href="mailto:benita.ashley.uk@gmail.com" class="contact-link-item">
+            <div class="contact-link-icon">✉</div>
+            <div class="contact-link-info">
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-value">benita.ashley.uk@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+447436590735" class="contact-link-item">
+            <div class="contact-link-icon">📞</div>
+            <div class="contact-link-info">
+              <div class="contact-link-label">Phone</div>
+              <div class="contact-link-value">+44 7436 590 735</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/benita-ashley" target="_blank" class="contact-link-item">
+            <div class="contact-link-icon" style="font-weight:700;font-size:0.85rem;">in</div>
+            <div class="contact-link-info">
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-value">linkedin.com/in/benita-ashley</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Benita Ashley · Data &amp; Analytics Professional · United Kingdom</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
